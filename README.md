@@ -7,3 +7,9 @@ something made for [hack club haggle](https://haggle.hackclub.com), it uses scik
 basically it guesses rougly how much time was taken to make the thing based on general numbers like 'real code lines' and commits etc, these are the yellow dots on the chart. Then another model predicts the hours that would be deflated/inflated based on less important stuff like readme word count. it generally sucks at its job but like anyways here's da results.
 
 ![what came out](image.png)
+
+## how to run
+
+1. you need to have `numpy`, `pandas` and `scikit-learn` installed
+2. put `train.csv` and `test.csv` next to `predict.py`
+3. run `python predict.py`
