@@ -43,23 +43,26 @@ def make_features(df):
     for col in bool_cols:
         df[col] = df[col].fillna(0).astype(int)
 
+    df['is_big_single_push'] = ((df['pct_code_in_first_commit'] >= 0.90) & (df['lines_of_code'] >= 15000)).astype(int)
+    df['assets_x_loc'] = np.log1p(df['asset_size_mb']) * np.log1p(df['lines_of_code'])
+
     return df
 
 df = make_features(pd.read_csv("train.csv"))
 test_df = make_features(pd.read_csv("test.csv"))
 
-s1_f = ['real_code_lines', 'commit_freq', 'commits', 'url_is_live', 'effort_proxy', 'is_fake_repo', 'single_push_original', 'single_push_files']
+s1_f = ['real_code_lines', 'commit_freq', 'commits', 'url_is_live', 'effort_proxy', 'is_fake_repo', 'single_push_original', 'single_push_files', 'coding_intensity', 'total_churn', 'lines_per_day', 'commits_per_day', 'test', 'active_ratio', 'fake_x_commits', 'fake_x_lines', 'is_forked_from_template', 'is_clone_or_tutorial', 'has_backend', 'has_custom_art']
 
-s2_f = ['readme_word_count', 'churn_ratio', 'readme_num_images', 'description_word_count', 'lines_of_code', 'active_commit_days', 'readme_num_headings', 'avg_commit_msg_length', 'num_source_files', 'stars', 'num_internal_pages', 'active_ratio', 'project_category', 'coding_intensity', 'pct_code_in_first_commit', 'is_forked_from_template', 'is_clone_or_tutorial', 'fake_x_commits', 'fake_x_lines']
+s2_f = ['readme_word_count', 'churn_ratio', 'readme_num_images', 'description_word_count', 'lines_of_code', 'active_commit_days', 'readme_num_headings', 'avg_commit_msg_length', 'num_source_files', 'stars', 'num_internal_pages', 'project_category', 'pct_code_in_first_commit', 'asset_size_mb', 'is_big_single_push', 'median_lines_per_commit', 'assets_x_loc']
 #s2_f = ['num_image_files', 'avg_file_length', 'project_category', 'readme_word_count', 'readme_num_images','pct_code_in_first_commit', 'is_forked_from_template', 'is_clone_or_tutorial', 'has_backend', 'url_is_live','has_custom_art', 'pct_generic_commit_msgs','avg_commit_msg_length', 'max_dir_depth', 'coding_intensity', 'churn_ratio','total_churn', 'commits_per_day', 'effort_proxy', 'lines_of_code', 'project_span_days', 'active_ratio']
 
-df_clean = df.dropna(subset=['log_hours']).copy()
+df_clean = df.dropna(subset=['hours_spent']).copy()
 
 X = pd.get_dummies(df_clean[s1_f + s2_f], columns=['project_category'], dtype=int)
-y = df_clean['log_hours']
+y = df_clean['hours_spent']
 
 train_X = X
-train_y = y
+train_y = np.log1p(y)
 val_X = pd.get_dummies(test_df[s1_f + s2_f], columns=['project_category'], dtype=int)
 val_X = val_X.reindex(columns=train_X.columns, fill_value=0)
 
@@ -85,11 +88,11 @@ val_X2["hour_preds"] = log_hour_preds
 reviewer = HistGradientBoostingRegressor(loss="squared_error", max_depth=4, random_state=1)
 reviewer.fit(train_X2, deflate_gap)
 
-final_log_preds = np.clip(log_hour_preds + reviewer.predict(val_X2), 0, None)
+final_log1p_preds = np.clip(log_hour_preds + reviewer.predict(val_X2), 0, None)
 
 #actual_hours = np.exp(val_y)
 hour_preds = np.exp(log_hour_preds)
-final_hour_preds = np.exp(final_log_preds)
+final_hour_preds = np.expm1(np.clip(final_log1p_preds, 0, None))
 
 #print(mean_absolute_error(actual_hours, final_hour_preds))
 
