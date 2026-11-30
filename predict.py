@@ -85,7 +85,8 @@ test_df = make_features(pd.read_csv("test.csv"))
 
 s1_f = [
     'lines_of_code', 'lines_added_total', 'num_source_files',
-    'commit_freq', 'commits', 'coding_intensity', 'lines_per_day', 'active_ratio'
+    'commit_freq', 'commits', 'coding_intensity', 'lines_per_day', 'active_ratio',
+    'real_to_raw_loc_ratio', 'assets_x_loc'
 ]
 
 s1_d = [
@@ -142,7 +143,7 @@ oof_et = cross_val_predict(et_s1, train_X1, train_y)
 et_s1.fit(train_X1, train_y)
 val_et = et_s1.predict(val_X1)
 
-hgb_s1 = HistGradientBoostingRegressor(max_depth=5, min_samples_leaf=15, learning_rate=0.03, max_iter=300, l2_regularization=5.0, random_state=1)
+hgb_s1 = HistGradientBoostingRegressor(loss="squared_error", max_depth=4, random_state=1)
 oof_hgb = cross_val_predict(hgb_s1, train_X1, train_y)
 hgb_s1.fit(train_X1, train_y)
 val_hgb = hgb_s1.predict(val_X1)
