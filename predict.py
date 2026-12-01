@@ -91,7 +91,6 @@ s1_f = [
 
 s1_d = [
     'project_category',
-    'lines_of_code',
     'num_commits',
     'active_commit_days',
     'real_code_lines',
@@ -101,9 +100,7 @@ s1_d = [
     'is_big_single_push',
     'asset_size_mb',
     'lines_per_day',
-    'test',
-    'churn_per_loc',
-    'delete_to_add_ratio',
+    'churn_ratio',
     'commits_per_kloc',
     'active_ratio',
     'coding_intensity',
@@ -118,9 +115,9 @@ s1_d = [
 
 s2_g = ['readme_word_count', 'readme_num_images', 'description_word_count', 'readme_word_count', 'churn_ratio', 'lines_of_code', 'project_category', 'effort_proxy']
 
-s2_i = ['num_image_files', 'is_big_single_push', 'has_custom_art', 'asset_size_mb', 'single_push_original', 'project_span_days', 'rigor_score', 'total_churn', 'commits_per_day', 'url_is_live', 'has_backend', 'has_custom_art', 'assets_per_loc', 'images_per_file', 'doc_effort', 'churn_per_loc', 'commits_per_kloc', 'prod_polish']
+s2_i = ['num_image_files', 'is_big_single_push', 'has_custom_art', 'asset_size_mb', 'single_push_original', 'project_span_days', 'rigor_score', 'total_churn', 'commits_per_day', 'url_is_live', 'has_backend', 'has_custom_art', 'assets_per_loc', 'images_per_file', 'doc_effort', 'churn_per_loc', 'commits_per_kloc', 'prod_polish', 'invisible_effort_per_kloc']
 
-s2_d = ['is_loc_zero', 'is_fake_repo', 'fake_x_commits', 'pct_code_in_first_commit', 'fake_x_commits', 'fake_x_lines', 'is_forked_from_template', 'is_clone_or_tutorial', 'single_push_original', 'single_push_files']
+s2_d = ['is_loc_zero', 'is_fake_repo', 'fake_x_commits', 'pct_code_in_first_commit', 'fake_x_commits', 'fake_x_lines', 'is_forked_from_template', 'is_clone_or_tutorial', 'single_push_original', 'single_push_files', 'churn_ratio']
 #s2_f = ['num_image_files', 'avg_file_length', 'project_category', 'readme_word_count', 'readme_num_images','pct_code_in_first_commit', 'is_forked_from_template', 'is_clone_or_tutorial', 'has_backend', 'url_is_live','has_custom_art', 'pct_generic_commit_msgs','avg_commit_msg_length', 'max_dir_depth', 'coding_intensity', 'churn_ratio','total_churn', 'commits_per_day', 'effort_proxy', 'lines_of_code', 'project_span_days', 'active_ratio']
 
 df_clean = df.dropna(subset=['hours_spent']).copy()
